@@ -4,6 +4,9 @@
   root.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Respect reduced motion for looping video */
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+
   /* Header shadow on scroll */
   const header = document.querySelector('.site-header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 8);
